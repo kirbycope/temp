@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://platforms/platform.gd" id="1_script"]
+[ext_resource type="Shader" path="res://platforms/tile.gdshader" id="2_shader"]
+
+[sub_resource type="BoxShape3D" id="Box_floor"]
+size = Vector3(1, 0.18, 1)
+
+[sub_resource type="ShaderMaterial" id="Material_tile"]
+resource_local_to_scene = true
+shader = ExtResource("2_shader")
+shader_parameter/charge = 0.0
+
+[sub_resource type="BoxMesh" id="Mesh_tile"]
+size = Vector3(0.99, 0.18, 0.99)
+
+[node name="Platform" type="StaticBody3D" groups=["platforms"]]
+process_physics_priority = -10
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.09, 0)
+shape = SubResource("Box_floor")
+disabled = true
+
+[node name="Tile" type="MeshInstance3D" parent="."]
+visible = false
+position = Vector3(0, -0.09, 0)
+material_override = SubResource("Material_tile")
+mesh = SubResource("Mesh_tile")

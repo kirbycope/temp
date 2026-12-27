@@ -1,0 +1,18 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://lantern/dawn.gdshader" id="dawn"]
+
+[sub_resource type="ShaderMaterial" id="sky_material"]
+shader = ExtResource("dawn")
+shader_parameter/dawn = 0.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[resource]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.62, 0.9, 1)
+ambient_light_energy = 0.25
+reflected_light_source = 1

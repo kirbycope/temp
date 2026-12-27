@@ -1,0 +1,240 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lantern/room.gd" id="room"]
+[ext_resource type="Script" path="res://lantern/sunrise.gd" id="sunrise"]
+[ext_resource type="Script" path="res://lantern/lamp.gd" id="lamp"]
+[ext_resource type="Environment" path="res://lantern/night.tres" id="night"]
+[ext_resource type="PackedScene" path="res://lantern/lantern.tscn" id="lantern"]
+[ext_resource type="PackedScene" path="res://platforms/platform.tscn" id="platform"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="player"]
+
+[sub_resource type="StandardMaterial3D" id="beacon"]
+shading_mode = 0
+albedo_color = Color(0.45, 0.62, 0.95, 1)
+
+[sub_resource type="BoxMesh" id="post"]
+material = SubResource("beacon")
+size = Vector3(0.12, 4.6, 0.12)
+
+[sub_resource type="BoxMesh" id="lintel"]
+material = SubResource("beacon")
+size = Vector3(1.72, 0.12, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="ember"]
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.38, 1)
+
+[sub_resource type="CylinderMesh" id="stud"]
+material = SubResource("ember")
+top_radius = 0.1
+bottom_radius = 0.13
+height = 0.04
+
+[sub_resource type="StandardMaterial3D" id="stone"]
+albedo_color = Color(0.16, 0.18, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="wall"]
+material = SubResource("stone")
+size = Vector3(5, 5, 0.3)
+
+[sub_resource type="BoxShape3D" id="wall_shape"]
+size = Vector3(5, 5, 0.3)
+
+[sub_resource type="BoxShape3D" id="goal"]
+size = Vector3(3, 2.5, 1)
+
+[node name="LastSecond" type="Node3D" node_paths=PackedStringArray("player", "hand", "lantern", "start", "goal", "sunrise", "back_wall")]
+script = ExtResource("room")
+player = NodePath("Player")
+hand = NodePath("Player/Camera3D/Hand")
+lantern = NodePath("Lantern")
+start = NodePath("Start")
+goal = NodePath("Goal/Area3D")
+sunrise = NodePath("Sunrise")
+back_wall = NodePath("Goal/BackWall")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("night")
+
+[node name="Sunrise" type="DirectionalLight3D" parent="." node_paths=PackedStringArray("world") groups=["light"]]
+transform = Transform3D(-1, 0, 0, 0, 0.978148, 0.207912, 0, 0.207912, -0.978148, 0, 6, -30)
+light_color = Color(1, 0.78, 0.55, 1)
+script = ExtResource("sunrise")
+world = NodePath("../WorldEnvironment")
+
+[node name="Start" type="Marker3D" parent="."]
+
+[node name="Goal" type="Marker3D" parent="."]
+position = Vector3(0, 0, -8)
+
+[node name="Area3D" type="Area3D" parent="Goal"]
+position = Vector3(0, 1.25, -1.5)
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Goal/Area3D"]
+shape = SubResource("goal")
+
+[node name="DoorLeft" type="MeshInstance3D" parent="Goal"]
+position = Vector3(-0.8, 2.3, -2.46)
+mesh = SubResource("post")
+
+[node name="DoorRight" type="MeshInstance3D" parent="Goal"]
+position = Vector3(0.8, 2.3, -2.46)
+mesh = SubResource("post")
+
+[node name="DoorTop" type="MeshInstance3D" parent="Goal"]
+position = Vector3(0, 4.66, -2.46)
+mesh = SubResource("lintel")
+
+[node name="BackWall" type="StaticBody3D" parent="Goal"]
+position = Vector3(0, 2.4, -2.65)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Goal/BackWall"]
+mesh = SubResource("wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Goal/BackWall"]
+shape = SubResource("wall_shape")
+
+[node name="NearLedge" type="Node3D" parent="."]
+
+[node name="FarLedge" type="Node3D" parent="."]
+
+[node name="Tile1" parent="NearLedge" instance=ExtResource("platform")]
+position = Vector3(-1, 0, 1)
+
+[node name="Tile2" parent="NearLedge" instance=ExtResource("platform")]
+position = Vector3(0, 0, 1)
+
+[node name="Tile3" parent="NearLedge" instance=ExtResource("platform")]
+position = Vector3(1, 0, 1)
+
+[node name="Tile4" parent="NearLedge" instance=ExtResource("platform")]
+position = Vector3(-1, 0, 0)
+
+[node name="Tile5" parent="NearLedge" instance=ExtResource("platform")]
+position = Vector3(0, 0, 0)
+
+[node name="Tile6" parent="NearLedge" instance=ExtResource("platform")]
+position = Vector3(1, 0, 0)
+
+[node name="Tile7" parent="NearLedge" instance=ExtResource("platform")]
+position = Vector3(-1, 0, -1)
+
+[node name="Tile8" parent="NearLedge" instance=ExtResource("platform")]
+position = Vector3(0, 0, -1)
+
+[node name="Tile9" parent="NearLedge" instance=ExtResource("platform")]
+position = Vector3(1, 0, -1)
+
+[node name="Tile10" parent="NearLedge" instance=ExtResource("platform")]
+position = Vector3(-1, 0, -2)
+
+[node name="Tile11" parent="NearLedge" instance=ExtResource("platform")]
+position = Vector3(0, 0, -2)
+
+[node name="Tile12" parent="NearLedge" instance=ExtResource("platform")]
+position = Vector3(1, 0, -2)
+
+[node name="Tile1" parent="FarLedge" instance=ExtResource("platform")]
+position = Vector3(-1, 0, -7)
+
+[node name="Tile2" parent="FarLedge" instance=ExtResource("platform")]
+position = Vector3(0, 0, -7)
+
+[node name="Tile3" parent="FarLedge" instance=ExtResource("platform")]
+position = Vector3(1, 0, -7)
+
+[node name="Tile4" parent="FarLedge" instance=ExtResource("platform")]
+position = Vector3(-1, 0, -8)
+
+[node name="Tile5" parent="FarLedge" instance=ExtResource("platform")]
+position = Vector3(0, 0, -8)
+
+[node name="Tile6" parent="FarLedge" instance=ExtResource("platform")]
+position = Vector3(1, 0, -8)
+
+[node name="Tile7" parent="FarLedge" instance=ExtResource("platform")]
+position = Vector3(-1, 0, -9)
+
+[node name="Tile8" parent="FarLedge" instance=ExtResource("platform")]
+position = Vector3(0, 0, -9)
+
+[node name="Tile9" parent="FarLedge" instance=ExtResource("platform")]
+position = Vector3(1, 0, -9)
+
+[node name="Tile10" parent="FarLedge" instance=ExtResource("platform")]
+position = Vector3(-1, 0, -10)
+
+[node name="Tile11" parent="FarLedge" instance=ExtResource("platform")]
+position = Vector3(0, 0, -10)
+
+[node name="Tile12" parent="FarLedge" instance=ExtResource("platform")]
+position = Vector3(1, 0, -10)
+
+[node name="Lamp" type="Node3D" parent="." groups=["light"]]
+position = Vector3(0, 0, -0.5)
+script = ExtResource("lamp")
+
+[node name="Stud" type="MeshInstance3D" parent="Lamp"]
+position = Vector3(0, 0.02, 0)
+mesh = SubResource("stud")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Lamp"]
+position = Vector3(0, 0.35, 0)
+light_color = Color(1, 0.72, 0.38, 1)
+light_energy = 0.8
+omni_range = 2.0
+
+[node name="Gate" type="Node3D" parent="."]
+position = Vector3(0, 0, -2.5)
+
+[node name="Tile1" parent="Gate" instance=ExtResource("platform")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -3, 0.5, 0)
+
+[node name="Tile2" parent="Gate" instance=ExtResource("platform")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -2, 0.5, 0)
+
+[node name="Tile3" parent="Gate" instance=ExtResource("platform")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -1, 0.5, 0)
+
+[node name="Tile4" parent="Gate" instance=ExtResource("platform")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.5, 0)
+
+[node name="Tile5" parent="Gate" instance=ExtResource("platform")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1, 0.5, 0)
+
+[node name="Tile6" parent="Gate" instance=ExtResource("platform")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 2, 0.5, 0)
+
+[node name="Tile7" parent="Gate" instance=ExtResource("platform")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 3, 0.5, 0)
+
+[node name="Tile8" parent="Gate" instance=ExtResource("platform")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -3, 1.5, 0)
+
+[node name="Tile9" parent="Gate" instance=ExtResource("platform")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -2, 1.5, 0)
+
+[node name="Tile10" parent="Gate" instance=ExtResource("platform")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -1, 1.5, 0)
+
+[node name="Tile11" parent="Gate" instance=ExtResource("platform")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.5, 0)
+
+[node name="Tile12" parent="Gate" instance=ExtResource("platform")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1, 1.5, 0)
+
+[node name="Tile13" parent="Gate" instance=ExtResource("platform")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 2, 1.5, 0)
+
+[node name="Tile14" parent="Gate" instance=ExtResource("platform")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 3, 1.5, 0)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+handle_restart = false
+
+[node name="Lantern" parent="." instance=ExtResource("lantern")]
+position = Vector3(0, 1.2, -0.5)
+
+[connection signal="body_entered" from="Goal/Area3D" to="." method="_on_goal_body_entered"]

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lantern/night.gd" id="night"]
+[ext_resource type="PackedScene" path="res://main.tscn" id="one"]
+[ext_resource type="PackedScene" path="res://lantern/prototypes/room_two.tscn" id="two"]
+[ext_resource type="PackedScene" path="res://lantern/prototypes/room_three.tscn" id="three"]
+[ext_resource type="PackedScene" path="res://lantern/prototypes/room_four.tscn" id="four"]
+
+[node name="FourRooms" type="Node"]
+script = ExtResource("night")
+rooms = Array[PackedScene]([ExtResource("one"), ExtResource("two"), ExtResource("three"), ExtResource("four")])
